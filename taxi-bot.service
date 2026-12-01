@@ -1,0 +1,16 @@
+[Unit]
+Description=VK Taxi Auction Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=taxibot
+WorkingDirectory=/opt/taxi-bot
+ExecStart=/opt/taxi-bot/venv/bin/python /opt/taxi-bot/main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
